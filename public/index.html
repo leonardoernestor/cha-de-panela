@@ -3,15 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Gislaine e Leonardo agradecem a todos que celebraram com eles no chá de panela.">
+  <meta name="description" content="Agradecemos a todos que participaram do chá de panela de Gislaine e Leonardo. Veja a lista de presentes, contribua pelo Pix e deixe uma mensagem.">
   <meta name="theme-color" content="#626b46">
-  <title>Com carinho e gratidão | Gislaine & Leonardo</title>
-  <link rel="stylesheet" href="../style.css?v=20261117e">
+  <title>Gislaine & Leonardo | Obrigado!</title>
+  <link rel="stylesheet" href="../style.css?v=20261203a">
+  <script src="../app.js?v=20261203a" defer></script>
 </head>
 <body>
   <header class="topo">
-    <nav class="container navegacao" aria-label="Página de agradecimento">
+    <nav class="container navegacao" aria-label="Menu principal">
       <a href="#inicio" class="marca">G & L</a>
+      <div class="menu">
+        <a href="#cores">Nossas cores</a>
+        <a href="#presentes">Presentes</a>
+        <a href="#nossa-historia">Nossa história</a>
+      </div>
     </nav>
   </header>
   <main>
@@ -20,27 +26,94 @@
         <span class="etiqueta">Com carinho e gratidão</span>
         <h1>Obrigado por celebrar conosco!</h1>
         <p>Nosso chá de panela já foi realizado no dia 28/11, às 17h. Agradecemos a todos que participaram e compartilharam esse momento tão especial conosco.</p>
+        <div class="botoes-hero">
+          <a href="#presentes" class="botao">Conhecer a lista de presentes</a>
+          <a href="#nossa-historia" class="botao botao-secundario">Nossa história</a>
+        </div>
       </div>
     </section>
-    <section class="secao">
+    <section class="secao" id="cores">
+      <div class="container">
+        <div class="cabecalho-secao">
+          <h2>As cores do nosso lar</h2>
+          <p>Gostamos de uma casa acolhedora, com tons naturais. Se puder, escolha presentes em caqui, nude, marrom ou verde-oliva. Inox, branco e detalhes em bambu também combinam com a nossa proposta.</p>
+        </div>
+        <div class="paleta" aria-label="Paleta de cores preferidas">
+          <div class="cor"><span class="amostra" style="background: var(--caqui)"></span><span>Caqui</span></div>
+          <div class="cor"><span class="amostra" style="background: var(--nude)"></span><span>Nude</span></div>
+          <div class="cor"><span class="amostra" style="background: var(--marrom)"></span><span>Marrom</span></div>
+          <div class="cor"><span class="amostra" style="background: var(--oliva)"></span><span>Verde-oliva</span></div>
+        </div>
+      </div>
+    </section>
+    <section class="secao" id="presentes">
+      <div class="container">
+        <div class="cabecalho-secao">
+          <h2>Nossa lista de presentes</h2>
+          <p>Se quiser nos presentear, escolha um item da lista ou contribua com qualquer valor pelo Pix. As imagens são ilustrativas; os botões levam diretamente às lojas.</p>
+        </div>
+        <div class="pix-box">
+          <div>
+            <h3>Prefere contribuir pelo Pix?</h3>
+            <p>Chave Pix (telefone): <strong>31992144031</strong></p>
+          </div>
+          <div class="pix-controle">
+            <label class="sr-only" for="pixKey">Chave Pix</label>
+            <input id="pixKey" type="text" value="31992144031" readonly>
+            <button class="botao" id="copyPix" type="button">Copiar chave Pix</button>
+          </div>
+        </div>
+        <div class="filtros">
+          <div>
+            <label class="sr-only" for="busca">Buscar presente</label>
+            <input type="search" id="busca" placeholder="Qual presente você está procurando?" autocomplete="off">
+          </div>
+          <div>
+            <label class="sr-only" for="filtroCategoria">Filtrar por categoria</label>
+            <select id="filtroCategoria"><option value="">Todas as categorias</option></select>
+          </div>
+        </div>
+        <p class="contador" id="contador" role="status"></p>
+        <p class="aviso" id="aviso" role="status" aria-live="polite"></p>
+        <p class="sr-only" id="status" role="status" aria-live="polite"></p>
+        <div class="grade" id="listaPresentes"></div>
+        <noscript><p>Ative o JavaScript do navegador para visualizar e pesquisar os presentes.</p></noscript>
+      </div>
+    </section>
+    <section class="secao" id="nossa-historia">
       <div class="container">
         <div class="mensagem">
           <img
             class="foto-casal"
             src="../public/images/Retrato%20de%20casamento%20no%20altar.png"
-            alt="Gislaine e Leonardo juntos"
+            alt="Gislaine e Leonardo juntos no dia do casamento"
             loading="lazy"
           >
-          <h2>Uma bênção que levaremos no coração</h2>
-          <p><em>“Agradeço a Deus pelas incontáveis bênçãos que Ele derrama em minha vida. Cada sorriso compartilhado neste chá de panela é prova do Seu amor.”</em></p>
-          <p><strong>Jesus abençoe a todos. Amém!</strong></p>
+          <h2>Nosso muito obrigado!</h2>
+          <p>“Agradeço a Deus pelas incontáveis bênçãos que Ele derrama em minha vida. Cada sorriso compartilhado neste chá de panela é prova do Seu amor.”</p>
+          <p>Agradecemos de coração a todos que participaram. Jesus abençoe a todos. Amém!</p>
           <div class="assinatura">Com carinho, Gislaine & Leonardo</div>
+        </div>
+        <div class="recados">
+          <h3>Deixe uma mensagem para nós</h3>
+          <p>Escreva seu recado ou seus votos para o casal. Vamos guardar cada mensagem com carinho.</p>
+          <form id="mensagemForm" class="form-mensagem" method="post" target="_blank" rel="noopener">
+            <input type="hidden" name="action" value="message">
+            <input type="hidden" id="returnUrlMensagem" name="returnUrl">
+            <label for="nomeMensagem">Seu nome</label>
+            <input id="nomeMensagem" name="name" type="text" maxlength="120" autocomplete="name" required>
+            <label for="textoMensagem">Sua mensagem</label>
+            <textarea id="textoMensagem" name="message" rows="5" maxlength="1000" required></textarea>
+            <button class="botao" type="submit">Enviar mensagem</button>
+          </form>
+          <noscript><p>Ative o JavaScript para enviar sua mensagem.</p></noscript>
         </div>
       </div>
     </section>
   </main>
-  <footer>
-    <p>Obrigado por fazerem parte da nossa história · G & L</p>
+  <footer id="fim">
+    <p>Feito com carinho para o nosso chá de panela · G & L</p>
+    <a class="botao botao-voltar-inicio" href="#inicio">Voltar ao início</a>
   </footer>
 </body>
 </html>

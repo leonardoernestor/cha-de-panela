@@ -21,11 +21,9 @@ O GitHub Pages não salva alterações feitas por visitantes. A confirmação co
 
 Depois disso, os convidados podem abrir a loja, concluir a compra e usar **Já comprei este presente** para confirmar. O site mostra o item como comprado para todos e atualiza a lista aberta periodicamente. Para corrigir uma confirmação, remova a linha correspondente na aba **Presentes comprados**.
 
+Para ativar o formulário de recados, execute `setup()` novamente para criar a aba **Recados do chá** e publique uma nova versão do Apps Script em **Implantar → Gerenciar implantações → Editar → Nova versão → Implantar**. Os recados são gravados nessa planilha e não são exibidos publicamente no site; mantenha o acesso à planilha restrito a vocês.
+
 As confirmações são declarações dos convidados: o Mercado Livre e a Shopee não informam ao site se houve pagamento. O Apps Script precisa ficar acessível a qualquer pessoa para os convidados confirmarem; não coloque senhas, tokens privados ou dados sensíveis no código público.
-
-## Local da festa
-
-A página inicial inclui um mapa incorporado e fixo do Residencial Maravilhas, na Rua Rio de Janeiro, 777, em São José da Lapa - MG, além de botões para abrir o endereço no Google Maps e no Waze.
 
 ## Produtos, links e imagens
 

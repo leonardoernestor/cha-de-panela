@@ -279,6 +279,19 @@ async function initialize() {
 
 $('busca').addEventListener('input', render);
 $('filtroCategoria').addEventListener('change', render);
+$('mensagemForm').action = APPS_SCRIPT_URL;
+$('returnUrlMensagem').value = window.location.href;
+$('copyPix').addEventListener('click', async () => {
+ const pixKey = $('pixKey');
+ try {
+  await navigator.clipboard.writeText(pixKey.value);
+  $('status').textContent = 'Chave Pix copiada.';
+ } catch {
+  pixKey.focus();
+  pixKey.select();
+  $('status').textContent = 'Não foi possível copiar automaticamente. A chave ficou selecionada para copiar manualmente.';
+ }
+});
 window.addEventListener('focus', () => {
  if (APPS_SCRIPT_URL) refreshClaims().catch(error => {
   claimsError = true;

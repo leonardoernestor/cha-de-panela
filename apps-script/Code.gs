@@ -1,6 +1,7 @@
 const SPREADSHEET_ID = '1TXTYk0WnoV5vYqmex788L9IZhPSGhcsz9YZG9mTnSDs';
 const SHEET_NAME = 'Presentes comprados';
 const RSVP_SHEET_NAME = 'Confirmações de presença';
+const MESSAGE_SHEET_NAME = 'Recados do chá';
 const SITE_URL = 'https://leonardoernestor.github.io/cha-de-panela/';
 const MARKETPLACES = {
  mercadoLivre: 'Mercado Livre',
@@ -11,6 +12,7 @@ function setup() {
  const spreadsheet = openSpreadsheet_();
  setupSheet_(spreadsheet, SHEET_NAME, ['ID do presente', 'Nome do presente', 'Loja', 'Confirmado em']);
  setupSheet_(spreadsheet, RSVP_SHEET_NAME, ['Nome', 'Número de pessoas', 'Confirmado em']);
+ setupSheet_(spreadsheet, MESSAGE_SHEET_NAME, ['Nome', 'Mensagem', 'Enviado em']);
 }
 
 function doGet(event) {
@@ -23,6 +25,7 @@ function doGet(event) {
 function doPost(event) {
  const params = event && event.parameter ? event.parameter : {};
  if (params.action === 'rsvp') return saveRsvp_(params);
+ if (params.action === 'message') return saveMessage_(params);
  if (params.action !== 'confirm') return htmlPage_('Não foi possível confirmar', 'A solicitação está incompleta.');
 
  const id = String(params.id || '');
@@ -47,6 +50,31 @@ function doPost(event) {
   }
   sheet.appendRow([id, name, MARKETPLACES[marketplace], new Date()]);
   return htmlPage_('Compra confirmada', 'Obrigado! Este presente agora aparece como comprado para todos. Volte à lista do chá de panela.', true);
+ } finally {
+  lock.releaseLock();
+ }
+}
+
+function saveMessage_(params) {
+ const name = cleanText_(params.name, 120);
+ const message = cleanText_(params.message, 1000);
+ if (!name || !message) {
+  return htmlPage_('Não foi possível enviar', 'Informe seu nome e escreva uma mensagem.', true, params.returnUrl);
+ }
+
+ const lock = LockService.getScriptLock();
+ if (!lock.tryLock(10000)) {
+  return htmlPage_('Tente novamente', 'Os recados estão sendo atualizados. Aguarde alguns segundos e tente de novo.', true, params.returnUrl);
+ }
+ try {
+  const sheet = getMessageSheet_();
+  sheet.appendRow([spreadsheetText_(name), spreadsheetText_(message), new Date()]);
+  return htmlPage_(
+   'Mensagem enviada!',
+   `Obrigado, <strong>${escapeHtml_(name)}</strong>! Recebemos seu recado com carinho.`,
+   true,
+   params.returnUrl
+  );
  } finally {
   lock.releaseLock();
  }
@@ -139,6 +167,14 @@ function getRsvpSheet_() {
  return sheet;
 }
 
+function getMessageSheet_() {
+ const sheet = openSpreadsheet_().getSheetByName(MESSAGE_SHEET_NAME);
+ if (!sheet || sheet.getLastRow() === 0) {
+  throw new Error('A planilha não foi inicializada. Execute setup() no editor do Apps Script.');
+ }
+ return sheet;
+}
+
 function setupSheet_(spreadsheet, name, headers) {
  let sheet = spreadsheet.getSheetByName(name);
  if (!sheet) sheet = spreadsheet.insertSheet(name);
@@ -157,6 +193,10 @@ function openSpreadsheet_() {
 
 function cleanText_(value, maxLength) {
  return String(value || '').replace(/[<>]/g, '').trim().slice(0, maxLength);
+}
+
+function spreadsheetText_(value) {
+ return /^[=+\-@]/.test(value) ? `'${value}` : value;
 }
 
 function escapeHtml_(value) {
